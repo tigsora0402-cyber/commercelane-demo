@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>リノヴィスタ | リノベーション・リフォーム</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #2D5A3D;
+    --primary-dark: #1E3E2A;
+    --primary-light: #4A8B5E;
+    --accent: #C49B5C;
+    --bg: #FAFAF8;
+    --bg-dark: #F0EDE8;
+    --bg-card: #FFFFFF;
+    --text: #2C2C2C;
+    --text-light: #777777;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Noto Sans JP', sans-serif; color: var(--text); background: var(--bg); line-height: 1.8; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh; position: relative; overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-bg img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(30,62,42,0.85) 0%, rgba(45,90,61,0.65) 50%, rgba(0,0,0,0.3) 100%);
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1100px; width: 90%; margin: 0 auto;
+    padding-top: 80px;
+  }
+  .hero-badge {
+    display: inline-block; padding: 6px 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.8); font-size: 0.78rem;
+    letter-spacing: 0.2em; margin-bottom: 24px; border-radius: 2px;
+  }
+  .hero h1 {
+    font-size: 3.2rem; font-weight: 700; color: var(--white);
+    line-height: 1.4; margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-desc {
+    font-size: 1rem; color: rgba(255,255,255,0.8); line-height: 2;
+    max-width: 560px; margin-bottom: 40px; font-weight: 300;
+  }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-accent {
+    display: inline-block; padding: 16px 48px;
+    background: var(--accent); color: var(--white);
+    text-decoration: none; font-size: 0.9rem;
+    letter-spacing: 0.1em; border-radius: 4px;
+    transition: all 0.3s; font-weight: 500;
+  }
+  .btn-accent:hover { background: #B88A4A; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196,155,92,0.3); }
+  .btn-ghost {
+    display: inline-block; padding: 15px 48px;
+    border: 1.5px solid rgba(255,255,255,0.5); color: var(--white);
+    text-decoration: none; font-size: 0.9rem;
+    letter-spacing: 0.1em; border-radius: 4px;
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 60px;
+    padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .stat-item .stat-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.4rem; font-weight: 600; color: var(--accent);
+  }
+  .stat-item .stat-label {
+    font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 4px;
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 100px 0; }
+  .container { max-width: 1100px; width: 90%; margin: 0 auto; }
+  .section-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.25em; color: var(--primary-light);
+    margin-bottom: 8px; text-transform: uppercase; font-weight: 500;
+  }
+  .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 16px; line-height: 1.5; }
+  .section-desc { font-size: 0.92rem; color: var(--text-light); line-height: 2; max-width: 600px; }
+  .text-center { text-align: center; }
+  .section-desc.text-center { margin: 0 auto; }
+
+  /* ===== FEATURES ===== */
+  .features { background: var(--white); }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 40px; margin-top: 60px;
+  }
+  .feature-card {
+    padding: 40px 28px; border-radius: 12px;
+    background: var(--bg); text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+  .feature-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem; font-weight: 700; color: var(--primary);
+    opacity: 0.15; margin-bottom: 8px;
+  }
+  .feature-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; }
+  .feature-card p { font-size: 0.85rem; color: var(--text-light); line-height: 1.9; }
+
+  /* ===== WORKS ===== */
+  .works { background: var(--bg); }
+  .works-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px; margin-top: 60px;
+  }
+  .work-card {
+    border-radius: 12px; overflow: hidden;
+    background: var(--white); transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .work-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .work-img {
+    height: 220px; overflow: hidden;
+  }
+  .work-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .work-card:hover .work-img img { transform: scale(1.05); }
+  .work-info { padding: 24px; }
+  .work-tag {
+    display: inline-block; padding: 3px 12px;
+    background: rgba(45,90,61,0.1); color: var(--primary);
+    font-size: 0.72rem; border-radius: 20px; margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+  .work-info h4 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+  .work-info p { font-size: 0.82rem; color: var(--text-light); }
+  .work-info .work-detail {
+    display: flex; justify-content: space-between; margin-top: 12px;
+    padding-top: 12px; border-top: 1px solid #f0f0f0;
+    font-size: 0.78rem; color: var(--text-light);
+  }
+
+  /* ===== FLOW ===== */
+  .flow { background: var(--white); }
+  .flow-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px; margin-top: 60px;
+  }
+  .flow-step {
+    text-align: center; padding: 32px 20px; position: relative;
+  }
+  .flow-step::after {
+    content: '→'; position: absolute; right: -16px; top: 50%;
+    transform: translateY(-50%); font-size: 1.2rem; color: var(--primary-light);
+  }
+  .flow-step:last-child::after { display: none; }
+  .step-circle {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--primary); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.3rem; font-weight: 600;
+  }
+  .flow-step h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
+  .flow-step p { font-size: 0.8rem; color: var(--text-light); line-height: 1.8; }
+
+  /* ===== PRICE ===== */
+  .pricing { background: var(--bg-dark); }
+  .price-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px; margin-top: 60px;
+  }
+  .price-card {
+    background: var(--white); border-radius: 12px;
+    padding: 40px 32px; text-align: center;
+    border: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .price-card.featured { border-color: var(--primary); position: relative; }
+  .price-card.featured::before {
+    content: '人気No.1'; position: absolute; top: -14px; left: 50%;
+    transform: translateX(-50%); background: var(--primary);
+    color: var(--white); padding: 4px 20px; border-radius: 20px;
+    font-size: 0.75rem; letter-spacing: 0.05em;
+  }
+  .price-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+  .price-card .price-sub { font-size: 0.82rem; color: var(--text-light); margin-bottom: 20px; }
+  .price-amount {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.4rem; font-weight: 700; color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .price-amount small { font-size: 0.85rem; font-weight: 400; }
+  .price-unit { font-size: 0.8rem; color: var(--text-light); margin-bottom: 24px; }
+  .price-features { list-style: none; text-align: left; margin-bottom: 28px; }
+  .price-features li {
+    padding: 8px 0; font-size: 0.85rem;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .price-features li::before { content: '✓ '; color: var(--primary); font-weight: 600; }
+  .btn-primary-sm {
+    display: inline-block; padding: 12px 36px;
+    background: var(--primary); color: var(--white);
+    text-decoration: none; font-size: 0.85rem;
+    border-radius: 4px; transition: all 0.3s;
+    letter-spacing: 0.08em;
+  }
+  .btn-primary-sm:hover { background: var(--primary-dark); }
+
+  /* ===== REVIEWS ===== */
+  .reviews { background: var(--white); }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 28px; margin-top: 60px;
+  }
+  .review-card {
+    background: var(--bg); padding: 36px; border-radius: 12px;
+    display: flex; gap: 24px;
+  }
+  .review-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--primary); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; font-weight: 600; flex-shrink: 0;
+  }
+  .review-body .review-stars { color: var(--accent); font-size: 0.85rem; margin-bottom: 8px; }
+  .review-body p { font-size: 0.88rem; line-height: 1.9; margin-bottom: 12px; }
+  .review-body .review-meta { font-size: 0.78rem; color: var(--text-light); }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    padding: 100px 0; text-align: center;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: var(--white);
+  }
+  .cta-section h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 16px; }
+  .cta-section p { font-size: 0.95rem; opacity: 0.8; margin-bottom: 40px; }
+  .btn-white {
+    display: inline-block; padding: 16px 56px;
+    background: var(--white); color: var(--primary-dark);
+    text-decoration: none; font-size: 0.9rem;
+    letter-spacing: 0.1em; border-radius: 4px;
+    transition: all 0.3s; font-weight: 600;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #1A1A1A; color: rgba(255,255,255,0.5);
+    padding: 48px 0; text-align: center;
+  }
+  footer .brand {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.3rem; color: var(--white); letter-spacing: 0.15em;
+    margin-bottom: 8px; font-weight: 600;
+  }
+  footer .brand-jp { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+  footer nav { margin-bottom: 20px; }
+  footer nav a {
+    color: rgba(255,255,255,0.4); text-decoration: none;
+    font-size: 0.78rem; margin: 0 12px; transition: color 0.3s;
+  }
+  footer nav a:hover { color: rgba(255,255,255,0.8); }
+  footer .copy { font-size: 0.7rem; opacity: 0.4; }
+
+  .demo-badge {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    background: var(--primary-dark); color: var(--white);
+    text-align: center; padding: 8px; font-size: 0.78rem;
+    letter-spacing: 0.1em;
+  }
+  body { padding-top: 36px; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .features-grid, .works-grid, .price-grid { grid-template-columns: 1fr; }
+    .flow-steps { grid-template-columns: repeat(2, 1fr); }
+    .flow-step::after { display: none; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-badge">DEMO SITE — Portfolio Sample by Commerce Lane</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="img/realestate_hero.jpg" alt="リノベーション済みリビング">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">RENOVATION & REFORM</div>
+    <h1>住まいを、<span>もっと自由</span>に。<br>理想のリノベーション。</h1>
+    <p class="hero-desc">中古マンション×リノベーションで、新築以上の住まいを。設計・施工・アフターサポートまでワンストップでお届けします。</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-accent">無料相談を予約する</a>
+      <a href="#works" class="btn-ghost">施工事例を見る</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">1,200<small>+</small></div>
+        <div class="stat-label">累計施工実績</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">98<small>%</small></div>
+        <div class="stat-label">顧客満足度</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15<small>年</small></div>
+        <div class="stat-label">業界経験</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container text-center">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">リノヴィスタが選ばれる3つの理由</h2>
+    <p class="section-desc text-center">「理想の住まい」は人それぞれ。だからこそ、私たちは一人ひとりに合わせたプランをご提案します。</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-num">01</div>
+        <h3>設計・施工ワンストップ</h3>
+        <p>設計事務所と施工会社の間でのズレがゼロ。デザインから完成まで一貫対応で、イメージ通りの仕上がりに。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <h3>定額制で追加費用なし</h3>
+        <p>㎡単価の定額パッケージで、見積もり後の追加費用は一切なし。安心の明朗会計で資金計画も立てやすい。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <h3>最長10年のアフター保証</h3>
+        <p>引き渡し後も安心。構造部分10年、設備5年の長期保証。定期点検とアフターサポートで末永くお付き合い。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="works" id="works">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Works</div>
+      <h2 class="section-title">施工事例</h2>
+      <p class="section-desc text-center">実際のリノベーション事例をご紹介。間取り変更からフルリノベまで。</p>
+    </div>
+    <div class="works-grid">
+      <div class="work-card">
+        <div class="work-img">
+          <img src="img/realestate_after.jpg" alt="リビングリノベーション">
+        </div>
+        <div class="work-info">
+          <span class="work-tag">フルリノベーション</span>
+          <h4>築35年マンションが生まれ変わる</h4>
+          <p>和室2部屋+DKの3DKを、開放的な1LDK+書斎に間取り変更</p>
+          <div class="work-detail">
+            <span>68㎡ / 3DK → 1LDK+書斎</span>
+            <span>850万円</span>
+          </div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-img">
+          <img src="img/realestate_kitchen.jpg" alt="キッチンリノベーション">
+        </div>
+        <div class="work-info">
+          <span class="work-tag">キッチンリノベ</span>
+          <h4>対面式アイランドキッチンへ</h4>
+          <p>壁付きキッチンを対面式に変更。家族との会話が弾む空間に</p>
+          <div class="work-detail">
+            <span>キッチン+ダイニング 22㎡</span>
+            <span>320万円</span>
+          </div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-img">
+          <img src="img/realestate_bath.jpg" alt="バスルームリノベーション">
+        </div>
+        <div class="work-info">
+          <span class="work-tag">水回りリフォーム</span>
+          <h4>ホテルライクなバスルーム</h4>
+          <p>浴室・洗面・トイレをまとめてリニューアル。乾燥機能付き浴室暖房も設置</p>
+          <div class="work-detail">
+            <span>浴室+洗面+トイレ</span>
+            <span>210万円</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Flow</div>
+      <h2 class="section-title">ご相談から完成までの流れ</h2>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="step-circle">1</div>
+        <h4>無料相談</h4>
+        <p>理想の暮らし方、ご予算、スケジュールをお伺いします。オンライン相談も可能。</p>
+      </div>
+      <div class="flow-step">
+        <div class="step-circle">2</div>
+        <h4>プラン提案</h4>
+        <p>現地調査後、3Dパースと詳細見積もりをご提示。ご納得いただくまで何度でも修正。</p>
+      </div>
+      <div class="flow-step">
+        <div class="step-circle">3</div>
+        <h4>施工</h4>
+        <p>自社管理の職人チームが丁寧に施工。進捗は週次レポートでご報告。</p>
+      </div>
+      <div class="flow-step">
+        <div class="step-circle">4</div>
+        <h4>引き渡し</h4>
+        <p>最終検査後にお引き渡し。アフター保証スタート。定期点検で安心をお約束。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="price">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Price</div>
+      <h2 class="section-title">料金プラン</h2>
+      <p class="section-desc text-center">明確な定額制。追加費用は一切かかりません。</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>ポイントリフォーム</h3>
+        <p class="price-sub">キッチン・浴室・トイレなど部分改修</p>
+        <div class="price-amount">50<small>万円〜</small></div>
+        <p class="price-unit">工期: 約1〜2週間</p>
+        <ul class="price-features">
+          <li>設備交換・内装仕上げ</li>
+          <li>現地調査・見積もり無料</li>
+          <li>設備保証5年</li>
+          <li>完成後アフターサポート</li>
+        </ul>
+        <a href="#contact" class="btn-primary-sm">相談する</a>
+      </div>
+      <div class="price-card featured">
+        <h3>フルリノベーション</h3>
+        <p class="price-sub">間取り変更を含む全面改修</p>
+        <div class="price-amount">15<small>万円/㎡〜</small></div>
+        <p class="price-unit">工期: 約2〜3ヶ月</p>
+        <ul class="price-features">
+          <li>間取り変更・設計プラン</li>
+          <li>3Dパース作成</li>
+          <li>全設備交換・内装仕上げ</li>
+          <li>構造保証10年・設備保証5年</li>
+          <li>定期点検（1年・3年・5年・10年）</li>
+        </ul>
+        <a href="#contact" class="btn-primary-sm">相談する</a>
+      </div>
+      <div class="price-card">
+        <h3>中古購入+リノベ</h3>
+        <p class="price-sub">物件探しからリノベまでトータル</p>
+        <div class="price-amount">18<small>万円/㎡〜</small></div>
+        <p class="price-unit">工期: 物件探し1〜3ヶ月+施工2〜3ヶ月</p>
+        <ul class="price-features">
+          <li>物件探し・内見同行</li>
+          <li>住宅ローン相談</li>
+          <li>間取り変更・設計プラン</li>
+          <li>3Dパース作成</li>
+          <li>全設備交換・内装仕上げ</li>
+          <li>構造保証10年・設備保証5年</li>
+        </ul>
+        <a href="#contact" class="btn-primary-sm">相談する</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Voice</div>
+      <h2 class="section-title">お客様の声</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-avatar">T</div>
+        <div class="review-body">
+          <div class="review-stars">★★★★★</div>
+          <p>築30年のマンションが見違えるように生まれ変わりました。定額制なので予算オーバーの心配がなく、安心して進められました。3Dパースのおかげで完成イメージが共有できたのも良かったです。</p>
+          <div class="review-meta">T.M 様 / 世田谷区 / 72㎡フルリノベーション</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-avatar">S</div>
+        <div class="review-body">
+          <div class="review-stars">★★★★★</div>
+          <p>中古マンション購入からリノベまでワンストップでお願いしました。物件探しの段階からリノベの視点でアドバイスをいただけたので、結果的に理想以上の住まいが手に入りました。</p>
+          <div class="review-meta">S.K 様 / 目黒区 / 中古購入+フルリノベ 85㎡</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-avatar">A</div>
+        <div class="review-body">
+          <div class="review-stars">★★★★☆</div>
+          <p>キッチンだけのポイントリフォームでしたが、仕上がりに大満足。壁付きだったキッチンを対面式に変えただけで、家族の時間が格段に増えました。工期も2週間で終わり助かりました。</p>
+          <div class="review-meta">A.H 様 / 杉並区 / キッチンリフォーム</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-avatar">Y</div>
+        <div class="review-body">
+          <div class="review-stars">★★★★★</div>
+          <p>他社では「この予算では難しい」と言われた要望を、間取りの工夫で実現してくれました。設計力の高さを感じます。アフターフォローも丁寧で、安心して住んでいます。</p>
+          <div class="review-meta">Y.N 様 / 渋谷区 / 58㎡フルリノベーション</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <h2>まずは無料相談から</h2>
+    <p>リノベーションのプロが、理想の住まいづくりをお手伝いします。<br>オンライン相談も受付中。</p>
+    <a href="#" class="btn-white">無料相談を予約する</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="brand">RENOVISTA</div>
+    <div class="brand-jp">リノヴィスタ — リノベーション・リフォーム</div>
+    <nav>
+      <a href="#">会社概要</a>
+      <a href="#works">施工事例</a>
+      <a href="#price">料金プラン</a>
+      <a href="#">よくある質問</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+    <p class="copy">&copy; 2026 RENOVISTA Inc. All Rights Reserved. — This is a demo site created by Commerce Lane.</p>
+  </div>
+</footer>
+
+</body>
+</html>

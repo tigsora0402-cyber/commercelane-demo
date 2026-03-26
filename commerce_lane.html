@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commerce Lane | LP制作・AIチャットボット導入</title>
+<meta name="description" content="LP制作5万円〜、AIチャットボット導入10万円〜。中小企業・個人事業主のWeb集客とDXを支援するコマースレーン。">
+<meta property="og:title" content="Commerce Lane | LP制作・AIチャットボット導入">
+<meta property="og:description" content="成果につながるLP制作と、AIチャットボットで業務効率化。">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #1B4D8E;
+    --primary-dark: #133A6B;
+    --primary-light: #2A6CC4;
+    --accent: #FF6B35;
+    --accent-dark: #E55A28;
+    --dark: #111827;
+    --gray-900: #1F2937;
+    --gray-700: #374151;
+    --gray-500: #6B7280;
+    --gray-300: #D1D5DB;
+    --gray-100: #F3F4F6;
+    --bg: #FFFFFF;
+    --bg-alt: #F9FAFB;
+    --text: #1F2937;
+    --text-light: #6B7280;
+    --white: #FFFFFF;
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 40px;
+    --space-xl: 64px;
+    --space-2xl: 100px;
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Noto Sans JP', sans-serif; color: var(--text); background: var(--bg); line-height: 1.8; -webkit-font-smoothing: antialiased; }
+
+  /* ===== UTILITIES ===== */
+  .container { max-width: 1120px; width: 90%; margin: 0 auto; }
+  .text-center { text-align: center; }
+  section { padding: var(--space-2xl) 0; }
+
+  /* ===== NAV ===== */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .nav-inner { max-width: 1120px; margin: 0 auto; width: 90%; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .nav-logo { font-family: 'Inter', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { color: var(--gray-500); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { background: var(--accent) !important; color: var(--white) !important; padding: 10px 28px !important; border-radius: 8px; font-weight: 600 !important; transition: all 0.2s !important; }
+  .nav-cta:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
+
+  /* ===== HERO ===== */
+  .hero { padding: 160px 0 var(--space-2xl); background: linear-gradient(180deg, #F0F5FF 0%, #FFFFFF 100%); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(27,77,142,0.06) 0%, transparent 70%); border-radius: 50%; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(27,77,142,0.08); color: var(--primary); padding: 6px 16px; border-radius: 24px; font-size: 0.78rem; font-weight: 600; margin-bottom: var(--space-md); }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+  .hero h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.35; margin-bottom: var(--space-sm); color: var(--dark); letter-spacing: -0.02em; }
+  .hero h1 span { color: var(--primary); }
+  .hero-desc { font-size: 1.05rem; color: var(--text-light); line-height: 1.9; margin-bottom: var(--space-lg); }
+  .hero-cta { display: flex; gap: 12px; margin-bottom: var(--space-xl); }
+  .btn-accent { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; background: var(--accent); color: var(--white); text-decoration: none; font-size: 0.92rem; font-weight: 600; border-radius: 8px; transition: all 0.2s; }
+  .btn-accent:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,53,0.25); }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; background: var(--white); color: var(--text); text-decoration: none; font-size: 0.92rem; font-weight: 600; border-radius: 8px; border: 1.5px solid var(--gray-300); transition: all 0.2s; }
+  .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+  .hero-trust { display: flex; gap: var(--space-lg); }
+  .trust-item .trust-num { font-family: 'Inter', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+  .trust-item .trust-label { font-size: 0.78rem; color: var(--text-light); }
+  .hero-visual { position: relative; }
+  .hero-img { border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.08); }
+  .hero-img img { width: 100%; height: auto; display: block; }
+  .hero-float { position: absolute; bottom: -20px; left: -40px; background: var(--white); padding: 16px 24px; border-radius: var(--radius); box-shadow: 0 8px 32px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 12px; }
+  .hero-float .hf-icon { width: 40px; height: 40px; background: rgba(255,107,53,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+  .hero-float .hf-text { font-size: 0.82rem; font-weight: 600; }
+  .hero-float .hf-sub { font-size: 0.72rem; color: var(--text-light); }
+
+  /* ===== SECTION HEADER ===== */
+  .sh-label { font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.15em; color: var(--primary-light); text-transform: uppercase; margin-bottom: var(--space-xs); }
+  .sh-title { font-size: 2rem; font-weight: 700; line-height: 1.4; margin-bottom: var(--space-sm); letter-spacing: -0.01em; }
+  .sh-desc { font-size: 0.95rem; color: var(--text-light); line-height: 2; max-width: 560px; }
+  .sh-desc.center { margin: 0 auto; }
+
+  /* ===== SERVICES ===== */
+  .services { background: var(--bg-alt); }
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); margin-top: var(--space-xl); }
+  .service-card { background: var(--white); border-radius: var(--radius); padding: var(--space-lg); border: 1px solid rgba(0,0,0,0.06); transition: all 0.3s; display: flex; flex-direction: column; }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.06); border-color: transparent; }
+  .service-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: var(--space-md); }
+  .service-icon.si-lp { background: rgba(27,77,142,0.08); }
+  .service-icon.si-bot { background: rgba(255,107,53,0.08); }
+  .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: var(--space-xs); }
+  .service-card .s-desc { font-size: 0.88rem; color: var(--text-light); line-height: 1.9; margin-bottom: var(--space-md); flex-grow: 1; }
+  .service-price { font-family: 'Inter', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-bottom: var(--space-sm); }
+  .service-price small { font-size: 0.82rem; font-weight: 400; color: var(--text-light); }
+  .service-features { list-style: none; margin-bottom: var(--space-md); }
+  .service-features li { padding: 6px 0; font-size: 0.85rem; color: var(--gray-700); }
+  .service-features li::before { content: '✓ '; color: var(--primary); font-weight: 700; }
+  .service-link { font-size: 0.88rem; font-weight: 600; color: var(--primary); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s; }
+  .service-link:hover { gap: 10px; }
+
+  /* ===== PORTFOLIO ===== */
+  .portfolio { background: var(--white); }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); margin-top: var(--space-xl); }
+  .pf-card { border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(0,0,0,0.06); transition: all 0.3s; }
+  .pf-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.06); }
+  .pf-img { height: 220px; overflow: hidden; position: relative; }
+  .pf-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s; }
+  .pf-card:hover .pf-img img { transform: scale(1.03); }
+  .pf-plan { position: absolute; top: 12px; left: 12px; background: var(--primary); color: var(--white); padding: 4px 12px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; }
+  .pf-info { padding: var(--space-md); }
+  .pf-info h4 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+  .pf-info p { font-size: 0.82rem; color: var(--text-light); margin-bottom: 12px; }
+  .pf-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pf-tag { padding: 3px 10px; background: var(--gray-100); border-radius: 6px; font-size: 0.72rem; color: var(--gray-700); }
+
+  /* ===== PRICING ===== */
+  .pricing { background: var(--bg-alt); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); margin-top: var(--space-xl); }
+  .pr-card { background: var(--white); border-radius: var(--radius); padding: var(--space-lg) var(--space-md); text-align: center; border: 2px solid transparent; transition: all 0.3s; display: flex; flex-direction: column; }
+  .pr-card.featured { border-color: var(--primary); position: relative; }
+  .pr-card.featured::before { content: '人気No.1'; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--primary); color: var(--white); padding: 4px 18px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; }
+  .pr-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+  .pr-sub { font-size: 0.82rem; color: var(--text-light); margin-bottom: var(--space-md); }
+  .pr-price { font-family: 'Inter', sans-serif; font-size: 2.8rem; font-weight: 800; color: var(--dark); line-height: 1; margin-bottom: 4px; }
+  .pr-price small { font-size: 0.85rem; font-weight: 400; }
+  .pr-unit { font-size: 0.78rem; color: var(--text-light); margin-bottom: var(--space-md); }
+  .pr-features { list-style: none; text-align: left; margin-bottom: var(--space-md); flex-grow: 1; }
+  .pr-features li { padding: 8px 0; font-size: 0.85rem; border-bottom: 1px solid var(--gray-100); }
+  .pr-features li::before { content: '✓ '; color: var(--primary); font-weight: 700; }
+  .btn-primary { display: inline-block; padding: 12px 36px; background: var(--primary); color: var(--white); text-decoration: none; font-size: 0.88rem; font-weight: 600; border-radius: 8px; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-outline-p { display: inline-block; padding: 11px 36px; border: 1.5px solid var(--primary); color: var(--primary); text-decoration: none; font-size: 0.88rem; font-weight: 600; border-radius: 8px; transition: all 0.2s; }
+  .btn-outline-p:hover { background: var(--primary); color: var(--white); }
+
+  /* ===== FLOW ===== */
+  .flow { background: var(--white); }
+  .flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); margin-top: var(--space-xl); }
+  .flow-step { text-align: center; padding: var(--space-md); position: relative; }
+  .flow-step::after { content: '→'; position: absolute; right: -14px; top: 40px; font-size: 1.2rem; color: var(--gray-300); font-weight: 600; }
+  .flow-step:last-child::after { display: none; }
+  .step-num { width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: var(--white); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-sm); font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 700; }
+  .flow-step h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+  .flow-step p { font-size: 0.82rem; color: var(--text-light); line-height: 1.8; }
+
+  /* ===== CTA ===== */
+  .cta { padding: var(--space-2xl) 0; background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); color: var(--white); text-align: center; }
+  .cta h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: var(--space-sm); }
+  .cta p { font-size: 1rem; opacity: 0.8; margin-bottom: var(--space-lg); }
+  .btn-white-lg { display: inline-flex; align-items: center; gap: 8px; padding: 16px 48px; background: var(--white); color: var(--primary-dark); text-decoration: none; font-size: 1rem; font-weight: 700; border-radius: 8px; transition: all 0.2s; }
+  .btn-white-lg:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.15); }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--dark); color: rgba(255,255,255,0.5); padding: var(--space-xl) 0 var(--space-md); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-lg); }
+  .footer-brand .f-logo { font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: var(--space-xs); }
+  .footer-brand p { font-size: 0.82rem; line-height: 1.8; }
+  .footer-col h5 { color: rgba(255,255,255,0.7); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; margin-bottom: var(--space-sm); }
+  .footer-col a { display: block; color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.82rem; margin-bottom: var(--space-xs); transition: color 0.2s; }
+  .footer-col a:hover { color: rgba(255,255,255,0.8); }
+  .footer-bottom { padding-top: var(--space-md); border-top: 1px solid rgba(255,255,255,0.08); text-align: center; font-size: 0.72rem; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { padding: 120px 0 var(--space-xl); }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+    .hero-trust { gap: var(--space-md); }
+    .services-grid, .portfolio-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .flow-steps { grid-template-columns: repeat(2, 1fr); }
+    .flow-step::after { display: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+    section { padding: var(--space-xl) 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">Commerce Lane</div>
+    <div class="nav-links">
+      <a href="#services">サービス</a>
+      <a href="#works">制作実績</a>
+      <a href="#pricing">料金</a>
+      <a href="#flow">制作の流れ</a>
+      <a href="#contact" class="nav-cta">無料相談</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">Web制作 × AI導入</div>
+        <h1><span>成果につながる</span><br>LP制作と<br>AI業務効率化。</h1>
+        <p class="hero-desc">LP制作5万円〜、AIチャットボット導入10万円〜。<br>中小企業・個人事業主のWeb集客とDXを、<br>確かな技術と明朗価格で支援します。</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn-accent">無料相談する →</a>
+          <a href="#works" class="btn-secondary">制作実績を見る</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><div class="trust-num">5万〜</div><div class="trust-label">LP制作</div></div>
+          <div class="trust-item"><div class="trust-num">10万〜</div><div class="trust-label">チャットボット導入</div></div>
+          <div class="trust-item"><div class="trust-num">100%</div><div class="trust-label">レスポンシブ対応</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img"><img src="img/cl_hero.jpg" alt="Web制作"></div>
+        <div class="hero-float">
+          <div class="hf-icon">🤖</div>
+          <div><div class="hf-text">AIチャットボット</div><div class="hf-sub">24時間自動対応</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="text-center">
+      <div class="sh-label">Services</div>
+      <h2 class="sh-title">2つの主力サービス</h2>
+      <p class="sh-desc center">「集客」と「効率化」の両軸で、ビジネスの成長を支援します。</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon si-lp">🖥️</div>
+        <h3>LP/Webサイト制作</h3>
+        <p class="s-desc">コンバージョンを意識した設計で、「見た目がいい」だけでなく「成果が出る」LPを制作。レスポンシブ対応・SEO基本設定込み。</p>
+        <div class="service-price">5万円〜 <small>/ 1ページ</small></div>
+        <ul class="service-features">
+          <li>レスポンシブデザイン標準</li>
+          <li>問い合わせフォーム設置</li>
+          <li>3プラン（ライト・スタンダード・プレミアム）</li>
+        </ul>
+        <a href="#pricing" class="service-link">料金プランを見る →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon si-bot">🤖</div>
+        <h3>AIチャットボット導入</h3>
+        <p class="s-desc">GPT搭載のAIチャットボットをWebサイトやLINEに設置。FAQ自動応答で問い合わせ対応を効率化し、24時間の顧客対応を実現。</p>
+        <div class="service-price">10万円〜 <small>+ 月額2万円〜</small></div>
+        <ul class="service-features">
+          <li>AI自然言語応答（GPT搭載）</li>
+          <li>Webサイト埋込 / LINE連携対応</li>
+          <li>FAQ設計〜運用サポート込み</li>
+        </ul>
+        <a href="#pricing" class="service-link">料金プランを見る →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="works">
+  <div class="container">
+    <div class="text-center">
+      <div class="sh-label">Works</div>
+      <h2 class="sh-title">制作実績</h2>
+      <p class="sh-desc center">業種・規模に合わせた多彩なデザインをご提案しています。</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="pf-card">
+        <div class="pf-img">
+          <img src="img/ec_hero.jpg" alt="ECスキンケア">
+          <span class="pf-plan">LIGHT</span>
+        </div>
+        <div class="pf-info">
+          <h4>HARUMI — ナチュラルスキンケアブランド</h4>
+          <p>EC商品紹介LP。自然由来成分を訴求する上品なデザインで、商品の世界観を表現。</p>
+          <div class="pf-tags"><span class="pf-tag">EC</span><span class="pf-tag">LP 1ページ</span><span class="pf-tag">レスポンシブ</span></div>
+        </div>
+      </div>
+      <div class="pf-card">
+        <div class="pf-img">
+          <img src="img/salon_hero.jpg" alt="ヘアサロン">
+          <span class="pf-plan">LIGHT</span>
+        </div>
+        <div class="pf-info">
+          <h4>LUMIÈRE — 表参道ヘアサロン</h4>
+          <p>サロン集客LP。スタイルギャラリー・メニュー・スタイリスト紹介で信頼感を構築。</p>
+          <div class="pf-tags"><span class="pf-tag">美容</span><span class="pf-tag">LP 1ページ</span><span class="pf-tag">予約導線</span></div>
+        </div>
+      </div>
+      <div class="pf-card">
+        <div class="pf-img">
+          <img src="img/realestate_hero.jpg" alt="リノベーション">
+          <span class="pf-plan">LIGHT</span>
+        </div>
+        <div class="pf-info">
+          <h4>RENOVISTA — リノベーション・リフォーム</h4>
+          <p>不動産リノベ集客LP。施工事例・料金プラン・お客様の声で問い合わせ率向上。</p>
+          <div class="pf-tags"><span class="pf-tag">不動産</span><span class="pf-tag">LP 1ページ</span><span class="pf-tag">施工事例</span></div>
+        </div>
+      </div>
+      <div class="pf-card">
+        <div class="pf-img">
+          <img src="img/gym_hero.jpg" alt="パーソナルジム">
+          <span class="pf-plan">STANDARD</span>
+        </div>
+        <div class="pf-info">
+          <h4>FORGE — パーソナルジム</h4>
+          <p>3ページ構成のサービスサイト。トップ・概要・料金ページにSEO設定・比較表を実装。</p>
+          <div class="pf-tags"><span class="pf-tag">フィットネス</span><span class="pf-tag">3ページ</span><span class="pf-tag">SEO</span><span class="pf-tag">比較表</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="text-center">
+      <div class="sh-label">Pricing</div>
+      <h2 class="sh-title">料金プラン — LP/Webサイト制作</h2>
+      <p class="sh-desc center">明確な固定価格。追加費用は発生しません。</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pr-card">
+        <h3>ライト</h3>
+        <p class="pr-sub">LP 1ページ</p>
+        <div class="pr-price">5<small>万円</small></div>
+        <p class="pr-unit">レスポンシブ + フォーム付き</p>
+        <ul class="pr-features">
+          <li>LP 1ページ制作</li>
+          <li>レスポンシブデザイン</li>
+          <li>問い合わせフォーム</li>
+          <li>スマホ最適化</li>
+        </ul>
+        <a href="#contact" class="btn-outline-p">相談する</a>
+      </div>
+      <div class="pr-card featured">
+        <h3>スタンダード</h3>
+        <p class="pr-sub">LP + 下層2ページ</p>
+        <div class="pr-price">15<small>万円</small></div>
+        <p class="pr-unit">SEO基本設定 + アクセス解析</p>
+        <ul class="pr-features">
+          <li>LP + 下層ページ2P</li>
+          <li>レスポンシブデザイン</li>
+          <li>問い合わせフォーム</li>
+          <li>SEO基本設定</li>
+          <li>アクセス解析設定</li>
+        </ul>
+        <a href="#contact" class="btn-primary">相談する</a>
+      </div>
+      <div class="pr-card">
+        <h3>プレミアム</h3>
+        <p class="pr-sub">フルサイト（5P程度）</p>
+        <div class="pr-price">30<small>万円</small></div>
+        <p class="pr-unit">WordPress + SEO + 解析</p>
+        <ul class="pr-features">
+          <li>フルサイト（5ページ程度）</li>
+          <li>WordPress導入</li>
+          <li>レスポンシブデザイン</li>
+          <li>SEO設定 + 解析</li>
+          <li>CMS管理画面</li>
+        </ul>
+        <a href="#contact" class="btn-outline-p">相談する</a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:var(--space-lg);">
+      <p style="font-size:0.88rem;color:var(--text-light);margin-bottom:var(--space-sm);">チャットボット導入: <strong style="color:var(--text);">ライト 10万円 + 月額2万円</strong> / <strong style="color:var(--text);">スタンダード 25万円 + 月額4万円</strong></p>
+      <p style="font-size:0.82rem;color:var(--text-light);">オプション: 修正・トラブル対応 1万円/回 | ページ追加 2万円/P | チャネル追加（LINE等）5万円</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow" id="flow">
+  <div class="container">
+    <div class="text-center">
+      <div class="sh-label">Flow</div>
+      <h2 class="sh-title">制作の流れ</h2>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="step-num">1</div>
+        <h4>無料相談</h4>
+        <p>ご要望・目的・ご予算をヒアリング。最適なプランをご提案します。</p>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">2</div>
+        <h4>デザイン提案</h4>
+        <p>構成案・デザインカンプをご提示。ご納得いただくまで修正対応。</p>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">3</div>
+        <h4>制作・実装</h4>
+        <p>レスポンシブコーディング、フォーム設置、SEO設定まで一括対応。</p>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <h4>納品・公開</h4>
+        <p>最終確認後に公開。操作方法のレクチャーも行います。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="container">
+    <h2>まずは無料でご相談ください</h2>
+    <p>LP制作・チャットボット導入のご相談は完全無料。<br>お気軽にお問い合わせください。</p>
+    <a href="#" class="btn-white-lg">無料相談する →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">Commerce Lane</div>
+        <p>LP制作・AIチャットボット導入で、<br>中小企業のWeb集客とDXを支援します。</p>
+      </div>
+      <div class="footer-col">
+        <h5>SERVICE</h5>
+        <a href="#services">LP/Webサイト制作</a>
+        <a href="#services">AIチャットボット導入</a>
+        <a href="#pricing">料金プラン</a>
+      </div>
+      <div class="footer-col">
+        <h5>COMPANY</h5>
+        <a href="#">会社概要</a>
+        <a href="#works">制作実績</a>
+        <a href="#flow">制作の流れ</a>
+      </div>
+      <div class="footer-col">
+        <h5>CONTACT</h5>
+        <a href="#">お問い合わせ</a>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Commerce Lane / 合同会社ラスタス. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
